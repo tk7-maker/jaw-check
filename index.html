@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>교정 후 턱/교합 불편 3분 체크</title>
+  <meta name="description" content="교정 후 맞물림, 씹기, 턱 주변 불편이 생겼다면 구강내과와 교정과 중 어떤 방향을 먼저 확인해야 할지 3분 안에 정리해드립니다.">
+
+  <!-- Open Graph (카카오톡/페이스북 공유 미리보기) -->
+  <meta property="og:title" content="교정 후 턱/교합 불편 3분 체크">
+  <meta property="og:description" content="3분 만에 내 증상을 정리하고 진료 방향을 확인해보세요.">
+  <meta property="og:type" content="website">
+
+  <!-- 모바일 브라우저 상단바 색 (앱 강조색과 통일) -->
+  <meta name="theme-color" content="#4A7C6F">
+
+  <!-- Favicon (인라인 SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+
+  <!-- 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ============================================================
+       Google Analytics 4
+       ------------------------------------------------------------
+       배포 전 'G-XXXXXXXXXX'를 실제 GA4 측정 ID로 교체.
+       ID가 플레이스홀더 그대로면 스크립트 로드는 시도하지만
+       실패해도 앱 동작에는 영향 없음(track 헬퍼가 안전 처리).
+       ============================================================ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <style>
+    /* ============================================================
+       Design tokens — 한 곳에서 톤·여백·반경·그림자 관리
+       향후 의료 도메인 확장 시 강조색만 바꾸면 톤 전환됨
+       ============================================================ */
+    :root {
+      /* Surface */
+      --bg-app:      #F4F5F3;
+      --bg-canvas:   #FFFFFF;
+      --bg-soft:     #F8F9FA;
+      --bg-sunken:   #F0F2F1;
+
+      /* Text */
+      --text-primary:   #1F2422;
+      --text-secondary: #5A625F;
+      --text-muted:     #8B928F;
+      --text-faint:     #B5BAB7;
+
+      /* Border */
+      --border-soft:    #E8EBE9;
+      --border-default: #DDE2E0;
+
+      /* Brand */
+      --brand:         #4A7C6F;
+      --brand-deep:    #3A6358;
+      --brand-soft-bg: #EEF4F1;
+      --brand-tint:    #F4F8F6;
+
+      /* Urgent (결과 D) */
+      --urgent-bg:       #FFF3E0;
+      --urgent-quote-bg: #FFE7CC;
+      --urgent-accent:   #C97A2B;
+      --urgent-deep:     #A85F1B;
+
+      /* Type */
+      --font-base: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+      /* Radius / Shadow */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-1: 0 1px 2px rgba(31,36,34,0.04);
+      --shadow-2: 0 4px 16px rgba(31,36,34,0.06);
+      --shadow-nav: 0 -4px 16px rgba(31,36,34,0.05);
+
+      /* Motion */
+      --t-fast: 0.15s ease;
+      --t-mid:  0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* 기본 리셋 */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-base);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button { font-family: inherit; }
+    button, label.option-card { touch-action: manipulation; }
+
+    /* ============================================================
+       App container
+       ============================================================ */
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      body { padding: 24px 0; }
+      .app {
+        min-height: calc(100vh - 48px);
+        border-radius: 20px;
+        box-shadow: var(--shadow-2);
+        overflow: hidden;
+      }
+    }
+
+    /* ============================================================
+       Progress bar
+       ============================================================ */
+    .progress-bar {
+      width: 100%;
+      height: 3px;
+      background: var(--bg-sunken);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 0%;
+      transition: width var(--t-mid);
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ============================================================
+       Screen
+       ============================================================ */
+    .screen {
+      display: none;
+      flex: 1;
+      padding: 28px 22px 110px;
+      animation: screenIn var(--t-mid);
+    }
+    .screen.active { display: flex; flex-direction: column; }
+    /* 하단 네비가 없는 화면 1·6은 하단 공백을 줄임 */
+    #screen-1,
+    #screen-6 {
+      padding-bottom: 32px;
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-placeholder {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-faint);
+      font-size: 14px;
+      border: 1px dashed var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 40px;
+      text-align: center;
+    }
+
+    /* ============================================================
+       Screen header
+       ============================================================ */
+    .screen-header { margin-bottom: 24px; }
+    .screen-header h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .screen-header .sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* ============================================================
+       Options
+       ============================================================ */
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .options-section + .options-section { margin-top: 32px; }
+    .options-section .section-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .options-section .section-header { margin-bottom: 16px; }
+    .options-section .section-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .options-section .section-header .section-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       Intro
+       ============================================================ */
+    .intro-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 6px;
+    }
+    .intro-wrap h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .intro-wrap p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .btn-start {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      box-shadow: var(--shadow-1);
+      transition: background var(--t-fast), transform var(--t-fast);
+    }
+    .btn-start:hover  { background: var(--brand-deep); }
+    .btn-start:active { transform: scale(0.98); }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 28px;
+      padding: 0 8px;
+    }
+
+    /* ============================================================
+       Option card
+       ============================================================ */
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast);
+      user-select: none;
+      position: relative;
+    }
+    .option-card:hover { border-color: #C5D9D2; }
+    .option-card:active { transform: scale(0.995); }
+    .option-card.selected {
+      border-color: var(--brand);
+      background: var(--brand-tint);
+    }
+
+    .option-card .option-input {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+    .option-card:focus-within {
+      outline: 2px solid rgba(74,124,111,0.32);
+      outline-offset: 2px;
+    }
+
+    .option-card .option-text {
+      flex: 1;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      font-weight: 400;
+    }
+
+    .option-card .option-check {
+      width: 22px; height: 22px;
+      border: 1.5px solid var(--border-default);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: border-color var(--t-fast), background var(--t-fast);
+    }
+    .option-card.selected .option-check {
+      border-color: var(--brand);
+      background: var(--brand);
+    }
+    .option-card.selected .option-check::after {
+      content: '';
+      width: 9px; height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .option-card.option-none {
+      margin-top: 10px;
+      background: var(--bg-soft);
+      border-color: var(--border-soft);
+    }
+    .option-card.option-none .option-text { color: var(--text-secondary); }
+    .option-card.option-none.selected {
+      background: var(--brand-tint);
+      border-color: var(--brand);
+    }
+    .option-card.option-none.selected .option-text { color: var(--text-primary); }
+
+    /* ============================================================
+       Bottom navigation
+       ============================================================ */
+    .nav-buttons {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-nav);
+      display: flex;
+      gap: 10px;
+      z-index: 5;
+    }
+    .nav-buttons button {
+      flex: 1;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: none;
+      letter-spacing: -0.01em;
+      transition: background var(--t-fast), opacity var(--t-fast), transform var(--t-fast);
+    }
+    .nav-buttons button:active { transform: scale(0.98); }
+    .btn-prev {
+      background: var(--bg-sunken);
+      color: var(--text-secondary);
+    }
+    .btn-prev:hover { background: #E5E8E6; }
+    .btn-next {
+      background: var(--brand);
+      color: #fff;
+      flex: 2;
+      box-shadow: var(--shadow-1);
+    }
+    .btn-next:hover { background: var(--brand-deep); }
+    .nav-buttons button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ============================================================
+       Result screen
+       ============================================================ */
+    .result-wrap { padding-bottom: 8px; }
+    .result-wrap.urgent {
+      background: var(--urgent-bg);
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      margin: -6px -6px 0;
+    }
+    .result-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .result-body {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+
+    .result-section { margin-top: 28px; }
+    .result-section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .result-bullets { padding: 0; margin: 0; list-style: none; }
+    .result-bullets li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .result-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 10px;
+      width: 4px; height: 4px;
+      background: var(--brand);
+      border-radius: 50%;
+    }
+    .urgent .result-bullets li::before { background: var(--urgent-accent); }
+
+    .result-divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 28px 0;
+      border: 0;
+    }
+    .urgent .result-divider { background: rgba(168, 95, 27, 0.18); }
+
+    .quote-box {
+      background: var(--brand-soft-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+    .urgent .quote-box {
+      background: var(--urgent-quote-bg);
+      color: var(--urgent-deep);
+    }
+
+    .btn-copy {
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--brand);
+      color: var(--brand);
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+    }
+    .btn-copy:hover { background: var(--brand-tint); }
+    .btn-copy:active { transform: scale(0.97); }
+    .btn-copy.copied {
+      background: var(--brand);
+      color: #fff;
+    }
+    .urgent .btn-copy {
+      border-color: var(--urgent-accent);
+      color: var(--urgent-accent);
+      background: rgba(255,255,255,0.6);
+    }
+    .urgent .btn-copy:hover { background: rgba(255,255,255,0.9); }
+    .urgent .btn-copy.copied {
+      background: var(--urgent-accent);
+      color: #fff;
+    }
+
+    /* C 결과 탭 */
+    .result-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      background: var(--bg-sunken);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px 10px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+      transition: background var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+    }
+    .tab-btn:hover:not(.active) { color: var(--text-primary); }
+    .tab-btn.active {
+      background: var(--bg-canvas);
+      color: var(--brand);
+      font-weight: 600;
+      box-shadow: var(--shadow-1);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tabIn 0.2s ease; }
+    @keyframes tabIn {
+      from { opacity: 0; transform: translateY(2px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Result actions */
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .result-actions button {
+      flex: 1;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background var(--t-fast), transform var(--t-fast);
+    }
+    .result-actions button:active { transform: scale(0.98); }
+    .btn-restart {
+      background: var(--bg-sunken);
+      color: var(--text-secondary);
+    }
+    .btn-restart:hover { background: #E5E8E6; }
+    .btn-share {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: var(--shadow-1);
+    }
+    .btn-share:hover { background: var(--brand-deep); }
+    .urgent .btn-restart { background: rgba(255,255,255,0.7); }
+    .urgent .btn-restart:hover { background: rgba(255,255,255,0.95); }
+    .urgent .btn-share { background: var(--urgent-accent); }
+    .urgent .btn-share:hover { background: var(--urgent-deep); }
+
+    .result-disclaimer {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      text-align: center;
+      margin-top: 32px;
+      padding: 16px 8px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+    .urgent .result-disclaimer {
+      border-top-color: rgba(168, 95, 27, 0.2);
+      color: var(--urgent-deep);
+      opacity: 0.75;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 진행 바 -->
+    <div class="progress-bar">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+
+    <!-- 6개 화면 (각 화면의 선택지 콘텐츠는 다음 단계에서 채움) -->
+
+    <!-- 화면 1: 시작 화면 -->
+    <section class="screen active" id="screen-1" data-step="1">
+      <div class="intro-wrap">
+        <h1>교정 후 턱/교합 불편<br>3분 체크</h1>
+        <p>교정 후 맞물림, 씹기, 턱 주변 불편이 생겼다면<br>구강내과와 교정과 중 어떤 방향을 먼저 확인해야 할지<br>정리해볼 수 있어요.</p>
+        <button class="btn-start" onclick="handleAppStart()">시작하기</button>
+        <div class="disclaimer">
+          이 결과는 진단이 아닙니다.<br>증상 정리와 진료 방향 참고용이며, 최종 판단은 진료 상담을 통해 결정되어야 합니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 화면 2: 교합 신호 선택 (다중선택) -->
+    <section class="screen" id="screen-2" data-step="2">
+      <div class="screen-header">
+        <h2>교정 후 전과 달라진 불편을<br>모두 선택해주세요</h2>
+        <div class="sub">(여러 개 선택 가능)</div>
+      </div>
+      <div class="options-container" id="options-screen-2"></div>
+    </section>
+
+    <!-- 화면 3: 턱관절 신호 선택 (다중선택) -->
+    <section class="screen" id="screen-3" data-step="3">
+      <div class="screen-header">
+        <h2>턱이 아프다고 느끼지 않아도,<br>이런 불편이 있나요?</h2>
+        <div class="sub">교정 문제라고 생각했는데 알고 보니 턱관절 관련일 수 있어요</div>
+      </div>
+      <div class="options-container" id="options-screen-3"></div>
+    </section>
+
+    <!-- 화면 4: 추가 증상 + 빠른진료 트리거 (두 섹션) -->
+    <section class="screen" id="screen-4" data-step="4">
+      <!-- 섹션 A: 추가 증상 → selectedCardIds -->
+      <div class="options-section">
+        <div class="section-header">
+          <h2>아래 중 해당되는 것이 있나요?</h2>
+        </div>
+        <div class="options-container" id="options-screen-4a"></div>
+      </div>
+      <!-- 섹션 B: 주의 신호 확인 → urgentFlags -->
+      <div class="options-section">
+        <div class="section-header">
+          <h2>혹시 이런 증상이 있나요?</h2>
+          <div class="section-sub">있다면 빠른 진료 확인이 필요할 수 있어요</div>
+        </div>
+        <div class="options-container" id="options-screen-4b"></div>
+      </div>
+    </section>
+
+    <!-- 화면 5: 시작 시점 + 현재 곤란한 점 (단일선택 × 2) -->
+    <section class="screen" id="screen-5" data-step="5">
+      <div class="options-section">
+        <div class="section-header">
+          <h2>불편이 언제부터 시작됐나요?</h2>
+        </div>
+        <div class="options-container" id="options-screen-5q1"></div>
+      </div>
+      <div class="options-section">
+        <div class="section-header">
+          <h2>지금 가장 곤란한 점은?</h2>
+        </div>
+        <div class="options-container" id="options-screen-5q2"></div>
+      </div>
+    </section>
+
+    <!-- 화면 6: 결과 화면 -->
+    <section class="screen" id="screen-6" data-step="6">
+      <div id="result-container">
+        <div class="screen-placeholder">결과 화면은 프롬프트 8에서 채움</div>
+      </div>
+    </section>
+
+    <!-- 하단 네비 버튼 -->
+    <div class="nav-buttons" id="navButtons">
+      <button class="btn-prev" id="btnPrev" onclick="goPrev()">이전</button>
+      <button class="btn-next" id="btnNext" onclick="goNext()">다음</button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       GA4 이벤트 추적 헬퍼
+       ------------------------------------------------------------
+       - gtag가 정의되지 않았거나 차단된 환경에서도 에러 ❌
+       - 측정 ID 플레이스홀더이거나 트래커가 없으면 silently no-op
+       - 콘솔에는 보내려 한 이벤트를 항상 로그로 남김(디버깅용)
+       ============================================================ */
+    function track(eventName, params) {
+      try {
+        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      } catch (e) {
+        // 절대로 앱을 멈추지 않는다
+      }
+      console.log('[track]', eventName, params || {});
+    }
+
+    /* ============================================================
+       핵심 구현 원칙 (반드시 지켜야 함)
+       ------------------------------------------------------------
+       1. 체크박스 클릭 시 scores를 즉시 누적하지 않는다.
+       2. 각 화면에서는 selectedCardIds 배열과 urgentFlags 배열만 저장한다.
+       3. 결과 화면 진입 시 selectedCardIds를 순회하며 중복 제거 후
+          scores를 0부터 새로 합산한다.
+       4. 같은 card_id가 여러 선택지에서 선택될 수 있으므로
+          중복 제거 후 한 번만 반영한다.
+       5. urgentFlags 배열에 항목이 하나라도 있으면 결과는 무조건 D.
+       6. 선택이 거의 없거나 결과 기준 미충족 시 기본값은 C가 아니라 E.
+       7. mixed 점수는 실제 결과 로직에 반영한다.
+       8. card_09(턱 소리)와 card_10(입 벌림/통증)은 분리해서 처리.
+       9. card_13(턱 위치 불안정)은 반드시 포함한다.
+       ============================================================ */
+
+    /* ============================================================
+       APP_DOMAIN — 향후 의료 전체 진료경로 정리 도구로 확장 시
+       도메인별로 카드/결과 데이터 세트를 교체하기 위한 식별자.
+       MVP 단계에서는 'orthodontic_tmj' 하나만 운영.
+       ============================================================ */
+    const APP_DOMAIN = 'orthodontic_tmj';
+
+    /* ============================================================
+       SYMPTOM_CARDS — 증상 카드 13개
+       각 카드는 id / label / scores(occlusion·tmj·mixed·urgent) /
+       doctor_note(의사용 정리 문장)로 구성.
+       UI 선택지 라벨은 SYMPTOM_CARDS의 label과 별개로 운영
+       (한 카드에 여러 표현이 매핑될 수 있음).
+       ============================================================ */
+    const SYMPTOM_CARDS = [
+      {
+        id: "card_01",
+        label: "교정 후 맞물림 변화",
+        scores: { occlusion: 2, tmj: 0, mixed: 0, urgent: 0 },
+        doctor_note: "교정 전후로 맞물림 느낌이 달라졌고, 씹을 때 불편이 있는지 함께 확인받고 싶습니다."
+      },
+      {
+        id: "card_02",
+        label: "앞니 중심선/접촉 불편",
+        scores: { occlusion: 2, tmj: 0, mixed: 0, urgent: 0 },
+        doctor_note: "앞니 접촉이나 중심선 느낌이 교정 전후로 달라졌습니다."
+      },
+      {
+        id: "card_03",
+        label: "어금니 접촉/씹기 불편",
+        scores: { occlusion: 1, tmj: 0, mixed: 1, urgent: 0 },
+        doctor_note: "어금니 접촉이나 씹는 힘이 예전과 달라졌습니다."
+      },
+      {
+        id: "card_04",
+        label: "한쪽으로만 씹힘",
+        scores: { occlusion: 1, tmj: 1, mixed: 1, urgent: 0 },
+        doctor_note: "식사할 때 한쪽으로만 씹게 되고, 반대쪽은 의식적으로 노력해야 합니다."
+      },
+      {
+        id: "card_05",
+        label: "턱 미끄러짐/하악 위치 불안정",
+        scores: { occlusion: 1, tmj: 1, mixed: 2, urgent: 0 },
+        doctor_note: "이를 다물거나 씹을 때 한쪽이 먼저 닿고, 힘을 주면 턱이 미끄러지는 느낌이 있습니다."
+      },
+      {
+        id: "card_06",
+        label: "씹을 때 귀 앞 통증",
+        scores: { occlusion: 0, tmj: 2, mixed: 0, urgent: 0 },
+        doctor_note: "씹을 때 귀 앞쪽 통증이 있어 턱관절과 저작근 상태를 확인받고 싶습니다."
+      },
+      {
+        id: "card_07",
+        label: "턱 뻐근함/피로감",
+        scores: { occlusion: 0, tmj: 2, mixed: 0, urgent: 0 },
+        doctor_note: "턱 주변이 뻐근하고 피로한 느낌이 있으며, 씹거나 말할 때 더 불편해집니다."
+      },
+      {
+        id: "card_08",
+        label: "아침 턱 통증/악물기 의심",
+        scores: { occlusion: 0, tmj: 2, mixed: 0, urgent: 0 },
+        doctor_note: "아침에 턱 통증이나 뻐근함이 있어 수면 중 악물기나 저작근 긴장 여부를 확인받고 싶습니다."
+      },
+      {
+        id: "card_09",
+        label: "턱 소리",
+        scores: { occlusion: 0, tmj: 2, mixed: 0, urgent: 0 },
+        doctor_note: "입을 벌리거나 다물 때 턱에서 소리가 납니다."
+      },
+      {
+        id: "card_10",
+        label: "입 벌림 제한/입 벌릴 때 통증",
+        scores: { occlusion: 0, tmj: 2, mixed: 0, urgent: 1 },
+        doctor_note: "입 벌림 범위가 예전과 달라졌고, 통증이나 제한감이 있습니다."
+      },
+      {
+        id: "card_11",
+        label: "스플린트 사용 후 변화",
+        scores: { occlusion: 0, tmj: 1, mixed: 1, urgent: 0 },
+        doctor_note: "스플린트 사용 전후로 통증, 턱 위치, 맞물림 느낌이 달라졌는지 확인받고 싶습니다."
+      },
+      {
+        id: "card_12",
+        label: "마사지 안 하면 통증 드러남",
+        scores: { occlusion: 0, tmj: 2, mixed: 0, urgent: 0 },
+        doctor_note: "평소에는 크게 인지하지 못했지만, 마사지나 이완을 하지 않으면 턱과 목 통증이 드러납니다."
+      },
+      {
+        id: "card_13",
+        label: "턱 위치 불안정",
+        scores: { occlusion: 1, tmj: 1, mixed: 1, urgent: 0 },
+        doctor_note: "입을 다물 때 턱을 어디에 두어야 편한지 모르겠고, 편하게 맞물리는 위치가 없는 느낌이 있습니다."
+      }
+    ];
+
+    /* ============================================================
+       RESULTS — A/B/C/D/E 결과 5종
+       A: 교정/교합 중심 / B: 턱관절·저작근 중심 / C: 혼합
+       D: 빠른진료 / E: 추가 정보 필요(내부 처리용 기본값)
+       ============================================================ */
+    const RESULTS = {
+      A: {
+        title: "교정/교합 변화를 우선 확인해볼 수 있어요",
+        body: "입력한 내용에서는 맞물림 변화, 앞니 접촉, 어금니 접촉, 씹기 불편 같은 교합 관련 신호가 더 두드러집니다.\n턱 통증이나 입 벌림 제한이 뚜렷하지 않다면, 교정 전후 맞물림 변화와 교합 접촉 상태를 확인하는 흐름을 고려할 수 있습니다.",
+        check_direction: ["교정 전후 중심선 변화", "앞니/어금니 접촉 상태", "씹을 때 불편한 위치", "턱이 미끄러지는 느낌 여부"],
+        doctor_script: "교정 후 맞물림 느낌이 달라졌고, 앞니/어금니 접촉이나 씹는 방향이 예전과 다르게 느껴집니다. 교정 전후 교합 변화가 현재 불편과 관련되는지 확인받고 싶습니다.",
+        show_short_memo: false,
+        urgent_style: false
+      },
+      B: {
+        title: "턱관절·저작근 상태를 우선 확인해볼 수 있어요",
+        body: "입력한 내용에서는 씹을 때 귀 앞 통증, 턱 뻐근함, 아침 통증, 입 벌림 불편, 턱 소리 같은 턱관절·저작근 관련 신호가 더 두드러집니다.\n이런 경우 단순히 맞물림만 보기보다 턱관절 움직임, 저작근 긴장, 입 벌림 상태를 함께 확인하는 흐름을 고려할 수 있습니다.",
+        check_direction: ["씹을 때 귀 앞 통증", "입 벌림 범위", "턱 소리/걸림", "아침 턱 통증", "이갈이/악물기 가능성"],
+        doctor_script: "씹을 때 귀 앞쪽 통증이나 턱 뻐근함이 있고, 아침에 턱이 불편하거나 입 벌림이 예전과 다른 느낌이 있습니다. 턱관절과 저작근 상태를 확인받고 싶습니다.",
+        show_short_memo: false,
+        urgent_style: false
+      },
+      C: {
+        title: "교정 변화와 턱관절·저작근 상태를 함께 확인해볼 수 있어요",
+        body: "입력한 내용에서는 맞물림 변화, 한쪽 저작, 앞니 접촉, 턱 미끄러짐 같은 교합 관련 신호와 씹을 때 귀 앞 통증, 턱 뻐근함, 아침 통증 같은 턱관절·저작근 신호가 함께 나타납니다.\n\n한쪽 방향만 보면 중요한 단서가 빠질 수 있습니다.",
+        check_direction_oral: ["턱관절 움직임", "저작근 긴장", "입 벌림 범위", "씹을 때 귀 앞 통증", "이갈이/악물기 및 스플린트 반응"],
+        check_direction_ortho: ["교정 전후 맞물림 변화", "앞니/어금니 접촉 상태", "중심선 변화", "턱이 미끄러지는 느낌"],
+        doctor_script: "교정 후 맞물림이 달라진 느낌이 있고, 음식이 한쪽으로만 씹히거나 턱이 미끄러지는 느낌이 있습니다. 동시에 씹을 때 귀 앞 통증, 턱 뻐근함, 아침 턱 통증도 있어 교정 후 맞물림 변화와 턱 주변 불편을 함께 확인받고 싶습니다.",
+        short_memo: "교정 후 맞물림 변화와 턱 주변 불편이 함께 있습니다.\n주요 불편: 한쪽 저작, 앞니 접촉 변화, 턱 미끄러짐, 씹을 때 귀 앞 통증, 아침 턱 뻐근함.\n교합 변화와 턱관절/저작근 상태를 함께 확인받고 싶습니다.",
+        show_short_memo: true,
+        urgent_style: false
+      },
+      D: {
+        title: "빠른 시일 내 진료 확인이 필요할 수 있어요",
+        body: "입력한 내용에 입이 갑자기 잘 안 벌어짐, 턱이 잠긴 느낌, 통증 급격한 악화 같은 신호가 포함되어 있습니다.\n온라인 체크만으로 지켜보기보다 빠른 진료 확인을 고려하는 것이 좋습니다.",
+        check_direction: ["입 벌림 제한이 갑자기 생겼는지", "턱이 잠긴 느낌이 있는지", "통증이 빠르게 심해졌는지", "식사가 어려울 정도인지"],
+        doctor_script: "최근 입 벌림이나 씹기 기능이 갑자기 불편해졌고, 통증이나 제한감이 일상 식사에 영향을 주고 있습니다. 빠르게 확인이 필요한 상태인지 평가받고 싶습니다.",
+        show_short_memo: false,
+        urgent_style: true
+      },
+      E: {
+        title: "조금 더 자세한 증상 확인이 도움이 될 수 있어요",
+        body: "입력한 내용만으로는 교정/교합 신호와 턱관절·저작근 신호 중 어느 쪽이 더 두드러지는지 충분히 구분하기 어렵습니다.\n현재 불편이 계속된다면 증상 발생 시점, 씹을 때 변화, 턱/귀 앞 통증 여부를 정리해서 진료 상담에서 확인해보는 흐름이 좋습니다.",
+        check_direction: ["증상이 언제 시작됐는지", "씹을 때 변화가 있는지", "턱/귀 앞 통증이 있는지"],
+        doctor_script: "교정 후 전반적인 불편이 있어, 교합 변화와 턱관절 상태를 함께 확인받고 싶습니다.",
+        show_short_memo: false,
+        urgent_style: false
+      }
+    };
+
+    /* ============================================================
+       userAnswers — 사용자 응답 상태 (mutable)
+       각 화면은 selectedCardIds(증상 카드 ID 배열)와
+       urgentFlags(빠른진료 트리거 텍스트 배열)에만 기록한다.
+       점수는 결과 화면 진입 시 한 번에 계산.
+       ============================================================ */
+    let userAnswers = {
+      selectedCardIds: [],
+      urgentFlags: [],
+      context: {
+        startTiming: null,
+        mainProblem: null
+      }
+    };
+
+    /* ============================================================
+       결과 문구 동적 생성
+       ------------------------------------------------------------
+       같은 결과 키(예: C)가 나오더라도 사용자가 어떤 항목을 선택했는지에
+       따라 doctor_script / short_memo가 달라지도록 조합형으로 생성.
+       RESULTS의 title / body / check_direction* 는 그대로 유지하고,
+       이 두 함수만 결과 화면에서 사용한다.
+       ============================================================ */
+
+    // [1-A] doctor_script용 시작 맥락 — 뒤에 ", 주요 불편은..." 이 이어짐
+    const TIMING_PHRASES = {
+      during_ortho:         '교정 중부터 불편이 시작됐고',
+      after_ortho:          '교정 종료 후 맞물림이나 턱 주변 불편이 시작됐고',
+      after_splint:         '스플린트 사용 후 통증, 턱 위치, 맞물림 느낌에 변화가 있고',
+      preexisting_worsened: '원래 있던 불편이 최근 더 뚜렷해졌고',
+      unknown:              '시작 시점은 분명하지 않지만'
+    };
+    const TIMING_FALLBACK = '현재 교정 후 턱/교합 불편이 있고';
+
+    // [1-B] short_memo 첫 줄용 — 완성된 문장으로 끝남
+    const TIMING_MEMO_PHRASES = {
+      during_ortho:         '교정 중부터 불편이 시작됐습니다.',
+      after_ortho:          '교정 종료 후 맞물림이나 턱 주변 불편이 시작됐습니다.',
+      after_splint:         '스플린트 사용 후 통증, 턱 위치, 맞물림 느낌에 변화가 있습니다.',
+      preexisting_worsened: '원래 있던 불편이 최근 더 뚜렷해졌습니다.',
+      unknown:              '시작 시점은 분명하지 않습니다.'
+    };
+    const TIMING_FALLBACK_MEMO = '현재 교정 후 턱/교합 불편이 있습니다.';
+
+    // [3] 결과별 요청 문장
+    const RESULT_REQUEST_PHRASES = {
+      A: '교정 전후 교합 변화와 접촉 상태를 확인받고 싶습니다.',
+      B: '턱관절 움직임과 저작근 긴장 상태를 확인받고 싶습니다.',
+      C: '교합 변화와 턱관절/저작근 상태를 함께 확인받고 싶습니다.',
+      D: '빠른 확인이 필요한 상태인지 평가받고 싶습니다.',
+      E: '증상 발생 시점과 교합/턱관절 상태를 정리해서 확인받고 싶습니다.'
+    };
+
+    /* ============================================================
+       MAIN_PROBLEM_PHRASES — 화면 5 Q2 "지금 가장 곤란한 점"
+       ------------------------------------------------------------
+       value 키는 SCREEN5_Q2_OPTIONS와 정확히 일치.
+       sentence: doctor_script에 한 문장으로 들어감
+       label   : short_memo "주요 곤란" 줄에 짧게 들어감
+       점수/결과 분기에는 절대 영향을 주지 않는다.
+       ============================================================ */
+    const MAIN_PROBLEM_PHRASES = {
+      chewing:        { sentence: '현재 가장 곤란한 점은 씹기 불편입니다.',                  label: '씹기 불편' },
+      occlusion_feel: { sentence: '현재 가장 곤란한 점은 맞물림 불편입니다.',                label: '맞물림 불편' },
+      jaw_pain:       { sentence: '현재 가장 곤란한 점은 턱이나 귀 앞쪽 통증입니다.',         label: '턱/귀 앞쪽 통증' },
+      which_clinic:   { sentence: '어느 진료과에서 먼저 확인해야 할지 고민됩니다.',           label: '진료과 선택 어려움' },
+      how_to_explain: { sentence: '병원에서 증상을 어떻게 설명해야 할지 어려움이 있습니다.',  label: '증상 설명 어려움' }
+    };
+
+    function getMainProblemPhrase(ua) {
+      const v = ua && ua.context ? ua.context.mainProblem : null;
+      return MAIN_PROBLEM_PHRASES[v] || null;  // 미선택이면 null
+    }
+
+    // 선택된 카드 중 결과 키에 가장 관련도가 높은 카드를 상위 N개 추출
+    function pickTopSymptomCards(uniqueIds, resultKey, max) {
+      const cards = uniqueIds
+        .map(id => SYMPTOM_CARDS.find(c => c.id === id))
+        .filter(Boolean);
+
+      const weightFn = ({
+        A: c => c.scores.occlusion * 2 + c.scores.mixed,
+        B: c => c.scores.tmj * 2,
+        C: c => c.scores.occlusion + c.scores.tmj + c.scores.mixed,
+        D: c => c.scores.urgent * 3 + c.scores.tmj + c.scores.mixed,
+        E: c => c.scores.occlusion + c.scores.tmj + c.scores.mixed
+      })[resultKey] || (c => 1);
+
+      return cards
+        .map(c => ({ c, w: weightFn(c) }))
+        .sort((a, b) => b.w - a.w)
+        .slice(0, max)
+        .map(x => x.c);
+    }
+
+    /* ============================================================
+       normalizeSymptomLabels(cards)
+       ------------------------------------------------------------
+       선택된 카드 라벨에서 의미 중복을 정리해 자연스러운 문장 조각을 만든다.
+       doctor_script와 short_memo가 같은 정리 결과를 공유하기 위해 별도 함수로 분리.
+
+       규칙:
+       - PAIRS: 두 카드가 함께 선택됐을 때 한 줄로 합치기 (그 자리는 첫 등장 위치에)
+       - ALIASES: 한 카드의 길고 모호한 라벨을 좀 더 짧고 자연스럽게 단순화
+       - 그 외 카드는 원본 label 사용
+       ============================================================ */
+    const SYMPTOM_LABEL_PAIRS = [
+      // 턱 미끄러짐 + 턱 위치 불안정 → 한 표현으로
+      { ids: ['card_05', 'card_13'], merged: '턱이 미끄러지거나 위치가 불안정한 느낌' }
+    ];
+    const SYMPTOM_LABEL_ALIASES = {
+      // 길거나 슬래시 들어간 라벨 자연스럽게
+      card_02: '앞니 접촉 변화',
+      card_03: '어금니 접촉 또는 씹기 불편'
+    };
+
+    function normalizeSymptomLabels(cards) {
+      const idSet = new Set(cards.map(c => c.id));
+      const consumed = new Set();
+      const out = [];
+
+      cards.forEach(card => {
+        if (consumed.has(card.id)) return;
+
+        // 1) PAIR 매치 — 두 ID 모두 선택됐고, 현재 카드가 그 페어의 일원이면 한 번에 합치기
+        const pair = SYMPTOM_LABEL_PAIRS.find(
+          p => p.ids.includes(card.id) && p.ids.every(id => idSet.has(id))
+        );
+        if (pair) {
+          out.push(pair.merged);
+          pair.ids.forEach(id => consumed.add(id));
+          return;
+        }
+
+        // 2) ALIAS 단순화
+        out.push(SYMPTOM_LABEL_ALIASES[card.id] || card.label);
+        consumed.add(card.id);
+      });
+
+      return out;
+    }
+
+    /* ============================================================
+       generateDoctorScript(resultKey, userAnswers, scores)
+       ------------------------------------------------------------
+       구조: [1] 시작 맥락 + [2] 주요 선택 증상 + [3] 결과별 요청 문장
+       D: urgentFlags 텍스트도 [2]에 함께 포함
+       E: 선택 항목 유무에 따라 별도 분기 (어색한 이중 부정 회피)
+       ============================================================ */
+    function generateDoctorScript(resultKey, ua, scores) {
+      const uniqueIds = [...new Set(ua.selectedCardIds)];
+      const top = pickTopSymptomCards(uniqueIds, resultKey, 5);
+      const topLabels = normalizeSymptomLabels(top);
+      const urgentBits = (ua.urgentFlags || []).slice(0, 3);
+
+      // mainProblem 문장 (선택 안 했으면 빈 문자열)
+      const mp = getMainProblemPhrase(ua);
+      const mpSentence = mp ? ' ' + mp.sentence : '';
+
+      // E 결과는 톤이 달라 별도 분기
+      if (resultKey === 'E') {
+        if (topLabels.length === 0 && urgentBits.length === 0) {
+          return '현재 선택한 항목만으로는 한 방향으로 정리하기 어렵습니다.' + mpSentence + ' 불편이 계속된다면 증상 시작 시점, 씹을 때 변화, 턱/귀 앞 통증 여부를 정리해서 확인받고 싶습니다.';
+        }
+        const all = [...topLabels, ...urgentBits];
+        return `현재 선택한 내용만으로는 한 방향으로 단정하기 어렵지만, 주요 불편은 ${all.join(', ')}입니다.${mpSentence} 증상 시작 시점과 교합/턱관절 상태를 정리해서 확인받고 싶습니다.`;
+      }
+
+      const opener  = TIMING_PHRASES[ua.context.startTiming] || TIMING_FALLBACK;
+      const request = RESULT_REQUEST_PHRASES[resultKey] || RESULT_REQUEST_PHRASES.E;
+
+      let middle;
+      if (topLabels.length > 0 && urgentBits.length > 0) {
+        middle = `주요 불편은 ${topLabels.join(', ')}이며, ${urgentBits.join(', ')} 같은 신호도 함께 있습니다.`;
+      } else if (urgentBits.length > 0) {
+        middle = `주요 불편은 ${urgentBits.join(', ')}입니다.`;
+      } else if (topLabels.length > 0) {
+        middle = `주요 불편은 ${topLabels.join(', ')}입니다.`;
+      } else {
+        // E 외 결과에서 정상 흐름이면 거의 도달 안 함(점수 임계 충족 = 카드 있음)
+        middle = '구체적으로 짚을 만한 항목은 정리되지 않았지만, 전반적인 불편이 있습니다.';
+      }
+
+      return `${opener}, ${middle}${mpSentence} ${request}`;
+    }
+
+    /* ============================================================
+       generateShortMemo(resultKey, userAnswers, scores)
+       ------------------------------------------------------------
+       형식:
+         [맥락 한 줄] (완성된 문장)
+         주요 불편:
+         - ...
+         확인 요청:
+         - ...
+       E + 선택 없음: "주요 불편" 섹션 생략, 첫 줄도 정리 어렵다는 톤으로 전환
+       ============================================================ */
+    function generateShortMemo(resultKey, ua, scores) {
+      const uniqueIds = [...new Set(ua.selectedCardIds)];
+      const top = pickTopSymptomCards(uniqueIds, resultKey, 5);
+      const topLabels = normalizeSymptomLabels(top);
+      const urgentBits = (ua.urgentFlags || []).slice(0, 3);
+      const request = RESULT_REQUEST_PHRASES[resultKey] || RESULT_REQUEST_PHRASES.E;
+      const mp = getMainProblemPhrase(ua);
+
+      // E + 선택 없음 — 별도 톤
+      if (resultKey === 'E' && topLabels.length === 0 && urgentBits.length === 0) {
+        const lines = ['현재 선택한 항목만으로는 한 방향으로 정리하기 어렵습니다.'];
+        if (mp) {
+          lines.push('주요 곤란:');
+          lines.push('- ' + mp.label);
+        }
+        lines.push('확인 요청:');
+        lines.push('- ' + request);
+        return lines.join('\n');
+      }
+
+      // E + 일부 선택 — 톤 부드럽게
+      const opener = (resultKey === 'E')
+        ? '현재 선택한 내용만으로는 한 방향으로 단정하기 어렵습니다.'
+        : (TIMING_MEMO_PHRASES[ua.context.startTiming] || TIMING_FALLBACK_MEMO);
+
+      const lines = [opener];
+
+      if (topLabels.length > 0 || urgentBits.length > 0) {
+        lines.push('주요 불편:');
+        topLabels.forEach(l => lines.push('- ' + l));
+        urgentBits.forEach(f => lines.push('- ' + f));
+      }
+
+      // 주요 곤란 (mainProblem) — 선택 시에만
+      if (mp) {
+        lines.push('주요 곤란:');
+        lines.push('- ' + mp.label);
+      }
+
+      lines.push('확인 요청:');
+      lines.push('- ' + request);
+
+      return lines.join('\n');
+    }
+
+    /* ============================================================
+       화면 전환 상태
+       ============================================================ */
+    const TOTAL_SCREENS = 6;
+    let currentScreen = 1;
+
+    // 화면 표시
+    function showScreen(n) {
+      if (n < 1 || n > TOTAL_SCREENS) return;
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('screen-' + n);
+      if (!target) return;
+      target.classList.add('active');
+      currentScreen = n;
+      updateProgress();
+      updateNavButtons();
+      restoreScreenState(n);
+      // 화면 6 진입 시 결과 계산 & 렌더
+      if (n === TOTAL_SCREENS) renderResultScreen();
+      window.scrollTo(0, 0);
+    }
+
+    // 진행 바 갱신
+    function updateProgress() {
+      const pct = (currentScreen / TOTAL_SCREENS) * 100;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    // 다음/이전 버튼 표시 분기
+    // - 화면 1: 시작 화면 (자체 시작하기 버튼) → 하단 네비 숨김
+    // - 화면 2~5: 이전/다음 표시
+    // - 화면 6: 결과 화면 (자체 액션 버튼) → 하단 네비 숨김
+    function updateNavButtons() {
+      const navEl = document.getElementById('navButtons');
+      const prev = document.getElementById('btnPrev');
+      const next = document.getElementById('btnNext');
+
+      if (currentScreen === 1 || currentScreen === TOTAL_SCREENS) {
+        navEl.style.display = 'none';
+        return;
+      }
+      navEl.style.display = 'flex';
+      prev.disabled = false;
+      next.textContent = '다음';
+    }
+
+    // 선택 상태 복원 hook
+    // 뒤로가기 시 userAnswers에 저장된 선택을 DOM에 다시 반영하기 위한 hook.
+    // 화면별 콘텐츠가 채워지는 다음 단계(프롬프트 3~6)에서
+    // 각 화면별 복원 로직을 이 함수 안에 분기로 추가한다.
+    function restoreScreenState(n) {
+      // 다음 단계에서 화면별 분기 추가:
+      // if (n === 2) { /* screen-2 체크박스 복원 */ }
+      // if (n === 3) { /* screen-3 체크박스 복원 */ }
+      // ...
+    }
+
+    function goNext() {
+      if (currentScreen >= TOTAL_SCREENS) return;
+      // 현재 화면(1~5)을 "완료"로 기록한 뒤 다음 화면으로
+      track('screen_complete', { screen_number: currentScreen });
+      showScreen(currentScreen + 1);
+    }
+    function goPrev() {
+      if (currentScreen > 1) showScreen(currentScreen - 1);
+    }
+
+    // 시작하기 버튼 — app_start + screen 1 완료 함께
+    function handleAppStart() {
+      track('app_start', {});
+      goNext();
+    }
+
+    /* ============================================================
+       다중선택 화면 공통 — 렌더링 + 이벤트 처리
+       ------------------------------------------------------------
+       화면 2(교합 신호), 화면 3(턱관절 신호), 그리고 화면 4의
+       두 섹션(추가 증상 / 빠른진료 트리거)이 모두 같은 패턴.
+
+       핵심 원칙:
+       - 클릭 시 점수 누적 ❌. 화면별 컨테이너 안의 옵션 toggle만 처리.
+       - cardId(scope='cards') 또는 urgentFlag(scope='urgent')를
+         선택/해제 시 해당 배열에 push/splice.
+       - "해당 없음": 같은 컨테이너 안의 다른 옵션만 해제(다른 화면 영향 ❌).
+       ============================================================ */
+
+    // 옵션 카드 DOM 한 개 생성
+    function createOptionElement(opt, onChangeFn) {
+      const label = document.createElement('label');
+      label.className = 'option-card' + (opt.isNone ? ' option-none' : '');
+      label.dataset.optionId = opt.id;
+      if (opt.cardId)     label.dataset.cardId = opt.cardId;
+      if (opt.urgentFlag) label.dataset.urgentFlag = opt.urgentFlag;
+      if (opt.isNone)     label.dataset.isNone = 'true';
+
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.className = 'option-input';
+      input.id = opt.id;
+
+      const text = document.createElement('span');
+      text.className = 'option-text';
+      text.textContent = opt.label;
+
+      const check = document.createElement('span');
+      check.className = 'option-check';
+      check.setAttribute('aria-hidden', 'true');
+
+      label.appendChild(input);
+      label.appendChild(text);
+      label.appendChild(check);
+
+      input.addEventListener('change', () => onChangeFn(label, input));
+      return label;
+    }
+
+    // 한 컨테이너 안에 옵션 리스트 렌더
+    function renderOptions(containerId, options, onChangeFn) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      options.forEach(opt => container.appendChild(createOptionElement(opt, onChangeFn)));
+    }
+
+    // 다중선택 + "해당 없음" 동작 공통 핸들러
+    // scope='cards' → selectedCardIds, scope='urgent' → urgentFlags
+    function handleSectionChange(label, input, containerId, scope) {
+      scope = scope || 'cards';
+      const isChecked = input.checked;
+      const isNone = label.dataset.isNone === 'true';
+      const container = document.getElementById(containerId);
+
+      const addItem = (l) => {
+        if (scope === 'cards') {
+          const cid = l.dataset.cardId;
+          if (cid) userAnswers.selectedCardIds.push(cid);
+        } else if (scope === 'urgent') {
+          const flag = l.dataset.urgentFlag;
+          if (flag) userAnswers.urgentFlags.push(flag);
+        }
+      };
+      const removeItem = (l) => {
+        if (scope === 'cards') {
+          const cid = l.dataset.cardId;
+          if (cid) removeCardIdOnce(cid);
+        } else if (scope === 'urgent') {
+          const flag = l.dataset.urgentFlag;
+          if (flag) removeUrgentFlagOnce(flag);
+        }
+      };
+
+      if (isNone) {
+        if (isChecked) {
+          // "해당 없음" 체크 → 같은 컨테이너의 다른 옵션 모두 해제
+          container.querySelectorAll('label.option-card').forEach(l => {
+            if (l === label) return;
+            const inp = l.querySelector('input');
+            if (inp.checked) {
+              inp.checked = false;
+              l.classList.remove('selected');
+              removeItem(l);
+            }
+          });
+          label.classList.add('selected');
+        } else {
+          label.classList.remove('selected');
+        }
+      } else {
+        if (isChecked) {
+          // 일반 옵션 체크 → "해당 없음" 자동 해제 (배열 영향 ❌)
+          const noneLabel = container.querySelector('label[data-is-none="true"]');
+          if (noneLabel) {
+            const noneInput = noneLabel.querySelector('input');
+            if (noneInput.checked) {
+              noneInput.checked = false;
+              noneLabel.classList.remove('selected');
+            }
+          }
+          addItem(label);
+          label.classList.add('selected');
+        } else {
+          label.classList.remove('selected');
+          removeItem(label);
+        }
+      }
+    }
+
+    function removeCardIdOnce(cardId) {
+      const idx = userAnswers.selectedCardIds.indexOf(cardId);
+      if (idx !== -1) userAnswers.selectedCardIds.splice(idx, 1);
+    }
+    function removeUrgentFlagOnce(flag) {
+      const idx = userAnswers.urgentFlags.indexOf(flag);
+      if (idx !== -1) userAnswers.urgentFlags.splice(idx, 1);
+    }
+
+    /* ============================================================
+       점수 계산 + 결과 라우팅
+       ------------------------------------------------------------
+       핵심 원칙 1·3·4: 클릭 시 점수 누적 ❌. 결과 진입 시점에
+       selectedCardIds를 Set으로 dedup 후 0부터 새로 합산.
+       원칙 5: urgentFlags가 하나라도 있으면 무조건 D.
+       원칙 6: 기준 미충족 시 기본값 E (C 아님).
+       원칙 7: mixed 점수 결과 로직에 반영.
+       ============================================================ */
+    function calculateScores(selectedCardIds) {
+      const uniqueIds = [...new Set(selectedCardIds)];
+      const scores = { occlusion: 0, tmj: 0, mixed: 0, urgent: 0 };
+      uniqueIds.forEach(id => {
+        const card = SYMPTOM_CARDS.find(c => c.id === id);
+        if (card) {
+          scores.occlusion += card.scores.occlusion;
+          scores.tmj      += card.scores.tmj;
+          scores.mixed    += card.scores.mixed;
+          scores.urgent   += card.scores.urgent;
+        }
+      });
+      return scores;
+    }
+
+    function calculateResult(scores, urgentFlags) {
+      urgentFlags = urgentFlags || [];
+      if (urgentFlags.length > 0)                              return 'D';
+      if (scores.urgent >= 2)                                  return 'D';
+      if (scores.occlusion >= 3 && scores.tmj <= 1)            return 'A';
+      if (scores.tmj >= 3 && scores.occlusion <= 1)            return 'B';
+      if (scores.occlusion >= 2 && scores.tmj >= 2)            return 'C';
+      if (scores.mixed >= 2)                                   return 'C';
+      return 'E';
+    }
+
+    /* ============================================================
+       화면 6 — 결과 화면 (정식)
+       ------------------------------------------------------------
+       - 공통(A/B/E): 타이틀, 본문, 확인 방향 불릿, 진료 시 말하기 + 복사
+       - C 전용:     확인 방향을 구강내과/교정과 탭 + 짧은 메모 + 복사
+       - D 전용:     배경 #FFF3E0 (urgent_style), 차분한 톤
+       - 모든 결과 공통 하단: 처음부터 다시 / 공유(Web Share API) / 면책 문구
+       ============================================================ */
+
+    const DISCLAIMER_TEXT = '이 결과는 진단이 아닙니다. 증상 정리와 진료 방향 참고용이며, 최종 판단은 진료 상담을 통해 결정되어야 합니다.';
+
+    // 안전한 텍스트 → HTML 변환
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function bulletsHtml(items) {
+      return '<ul class="result-bullets">' +
+        items.map(t => `<li>${escapeHtml(t)}</li>`).join('') +
+        '</ul>';
+    }
+
+    function renderResultScreen() {
+      const scores = calculateScores(userAnswers.selectedCardIds);
+      const resultKey = calculateResult(scores, userAnswers.urgentFlags);
+      const result = RESULTS[resultKey];
+
+      // GA4: 결과 도달 (한 번만 발화)
+      track('result_view', { result_type: resultKey });
+
+      // 본문 영역 — 결과별 분기
+      let bodyBlock = '';
+
+      if (resultKey === 'C') {
+        // C 전용: 탭 두 개 + 짧은 메모
+        bodyBlock = `
+          <div class="result-section">
+            <h3>이런 방향으로 확인해볼 수 있어요</h3>
+            <div class="result-tabs" role="tablist">
+              <button class="tab-btn active" data-tab="oral"  role="tab">구강내과</button>
+              <button class="tab-btn"        data-tab="ortho" role="tab">교정과</button>
+            </div>
+            <div class="tab-panel active" data-panel="oral">
+              ${bulletsHtml(result.check_direction_oral)}
+            </div>
+            <div class="tab-panel" data-panel="ortho">
+              ${bulletsHtml(result.check_direction_ortho)}
+            </div>
+          </div>
+
+          <hr class="result-divider">
+
+          <div class="result-section">
+            <h3>진료 시 이렇게 말해보세요</h3>
+            <div class="quote-box" id="doctor-script-text">${escapeHtml(generateDoctorScript(resultKey, userAnswers, scores))}</div>
+            <button class="btn-copy" data-copy-target="doctor-script-text">복사하기</button>
+          </div>
+
+          <div class="result-section">
+            <h3>의사에게 보여주기용 짧은 메모</h3>
+            <div class="quote-box" id="short-memo-text">${escapeHtml(generateShortMemo(resultKey, userAnswers, scores))}</div>
+            <button class="btn-copy" data-copy-target="short-memo-text">복사하기</button>
+          </div>
+        `;
+      } else {
+        // 공통(A/B/D/E): 단일 확인 방향 불릿 + 진료 시 말하기
+        bodyBlock = `
+          <div class="result-section">
+            <h3>이런 방향으로 확인해볼 수 있어요</h3>
+            ${bulletsHtml(result.check_direction)}
+          </div>
+
+          <hr class="result-divider">
+
+          <div class="result-section">
+            <h3>진료 시 이렇게 말해보세요</h3>
+            <div class="quote-box" id="doctor-script-text">${escapeHtml(generateDoctorScript(resultKey, userAnswers, scores))}</div>
+            <button class="btn-copy" data-copy-target="doctor-script-text">복사하기</button>
+          </div>
+        `;
+      }
+
+      // 공유 버튼: Web Share API 미지원 시 숨김
+      const shareSupported = (typeof navigator !== 'undefined') && typeof navigator.share === 'function';
+      const shareBtnHtml = shareSupported
+        ? '<button class="btn-share" id="btn-share">공유하기</button>'
+        : '';
+
+      const wrapClass = result.urgent_style ? 'result-wrap urgent' : 'result-wrap';
+
+      const container = document.getElementById('result-container');
+      container.innerHTML = `
+        <div class="${wrapClass}">
+          <div class="result-title">${escapeHtml(result.title)}</div>
+          <div class="result-body">${escapeHtml(result.body)}</div>
+          ${bodyBlock}
+
+          <div class="result-actions">
+            <button class="btn-restart" id="btn-restart">처음부터 다시 하기</button>
+            ${shareBtnHtml}
+          </div>
+
+          <div class="result-disclaimer">${escapeHtml(DISCLAIMER_TEXT)}</div>
+        </div>
+      `;
+
+      // 이벤트 바인딩
+      // 1) 복사 버튼들
+      container.querySelectorAll('.btn-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.copyTarget;
+          const target = container.querySelector('#' + targetId);
+          if (target) copyToClipboard(target.textContent, btn);
+          // GA4: 어떤 복사 버튼인지 구분
+          if (targetId === 'short-memo-text') {
+            track('memo_copy', { result_type: resultKey });
+          } else {
+            track('doctor_script_copy', { result_type: resultKey });
+          }
+        });
+      });
+
+      // 2) C 결과의 탭
+      const tabBtns = container.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+          container.querySelectorAll('.tab-panel').forEach(p => {
+            p.classList.toggle('active', p.dataset.panel === tab);
+          });
+        });
+      });
+
+      // 3) 처음부터 다시
+      const restartBtn = container.querySelector('#btn-restart');
+      if (restartBtn) restartBtn.addEventListener('click', resetApp);
+
+      // 4) 공유
+      const shareBtn = container.querySelector('#btn-share');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+          track('share_click', { result_type: resultKey });
+          const shareText = `${result.title}\n\n${generateDoctorScript(resultKey, userAnswers, scores)}\n\n— ${DISCLAIMER_TEXT}`;
+          shareResult(shareText);
+        });
+      }
+
+      console.log('[화면 6] scores:', scores, '/ resultKey:', resultKey, '/ urgentFlags:', userAnswers.urgentFlags);
+    }
+
+    /* 복사 — navigator.clipboard 우선, 미지원 환경은 textarea fallback */
+    function copyToClipboard(text, btnEl) {
+      const onSuccess = () => {
+        if (!btnEl) return;
+        const original = btnEl.textContent;
+        btnEl.classList.add('copied');
+        btnEl.textContent = '복사됨!';
+        setTimeout(() => {
+          btnEl.classList.remove('copied');
+          btnEl.textContent = original;
+        }, 1500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+    function fallbackCopy(text, cb) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb && cb();
+      } catch (e) {
+        console.error('Copy failed', e);
+      }
+    }
+
+    /* 공유 — Web Share API */
+    function shareResult(text) {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        navigator.share({ text }).catch(() => { /* 사용자 취소는 무시 */ });
+      }
+    }
+
+    /* 처음부터 다시 — userAnswers 초기화 + 모든 화면의 선택 상태 초기화 */
+    function resetApp() {
+      track('restart', {});
+      userAnswers.selectedCardIds = [];
+      userAnswers.urgentFlags = [];
+      userAnswers.context.startTiming = null;
+      userAnswers.context.mainProblem = null;
+      // 시각 상태 리셋
+      document.querySelectorAll('.option-card.selected').forEach(l => l.classList.remove('selected'));
+      document.querySelectorAll('.option-input').forEach(i => { i.checked = false; });
+      showScreen(1);
+    }
+
+    /* ============================================================
+       화면 2 — 교합 신호 선택
+       한 카드(card_02)에 여러 표현이 매핑될 수 있음.
+       같은 cardId가 여러 번 들어가도 결과 계산 시 Set으로 dedup(원칙 4).
+       ============================================================ */
+    const SCREEN2_OPTIONS = [
+      { id: 's2-1', label: '앞니 중심선이 안 맞는 느낌',          cardId: 'card_02' },
+      { id: 's2-2', label: '앞니끼리 먼저 닿는 느낌',              cardId: 'card_02' },
+      { id: 's2-3', label: '어금니가 잘 안 닿는 느낌',             cardId: 'card_03' },
+      { id: 's2-4', label: '음식이 한쪽으로만 씹힘',               cardId: 'card_04' },
+      { id: 's2-5', label: '턱이 미끄러지는 느낌',                 cardId: 'card_05' },
+      { id: 's2-6', label: '턱을 어디에 둬야 할지 모르겠음',       cardId: 'card_13' },
+      { id: 's2-7', label: '설명하기 어렵지만 맞물림이 이상함',    cardId: 'card_01' },
+      { id: 's2-none', label: '해당 없음', cardId: null, isNone: true }
+    ];
+    function handleScreen2Change(label, input) {
+      handleSectionChange(label, input, 'options-screen-2', 'cards');
+      console.log('[화면 2] selectedCardIds:', [...userAnswers.selectedCardIds]);
+    }
+    function renderScreen2Options() {
+      renderOptions('options-screen-2', SCREEN2_OPTIONS, handleScreen2Change);
+    }
+
+    /* ============================================================
+       화면 3 — 턱관절 신호 선택
+       ⚠️ card_09(턱 소리)과 card_10(입 벌림/통증)은 별개 옵션.
+          데이터 구조상 자동으로 별개 동작 — 한쪽 선택해도 다른 쪽 자동 선택 ❌.
+       ============================================================ */
+    const SCREEN3_OPTIONS = [
+      { id: 's3-1', label: '씹을 때 귀 앞쪽 통증',                          cardId: 'card_06' },
+      { id: 's3-2', label: '턱이 뻐근하거나 피곤함',                         cardId: 'card_07' },
+      { id: 's3-3', label: '아침에 턱이 욱신거림',                           cardId: 'card_08' },
+      { id: 's3-4', label: '입 벌릴 때 통증 또는 불편',                      cardId: 'card_10' },
+      { id: 's3-5', label: '턱에서 소리 (딱딱 또는 모래 갈리는 느낌)',        cardId: 'card_09' },
+      { id: 's3-none', label: '해당 없음', cardId: null, isNone: true }
+    ];
+    function handleScreen3Change(label, input) {
+      handleSectionChange(label, input, 'options-screen-3', 'cards');
+      console.log('[화면 3] selectedCardIds:', [...userAnswers.selectedCardIds]);
+    }
+    function renderScreen3Options() {
+      renderOptions('options-screen-3', SCREEN3_OPTIONS, handleScreen3Change);
+    }
+
+    /* ============================================================
+       화면 4 — 추가 증상(섹션 A) + 빠른진료 트리거(섹션 B)
+       ------------------------------------------------------------
+       섹션 A: scope='cards' → selectedCardIds에 cardId 저장
+       섹션 B: scope='urgent' → urgentFlags 배열에 텍스트 저장
+       두 섹션은 컨테이너 ID로 완전히 격리됨.
+       섹션 B의 "해당 없음"은 urgentFlags 배열만 비움(섹션 A 영향 ❌, 원칙 5).
+       ============================================================ */
+    const SCREEN4A_OPTIONS = [
+      { id: 's4a-1', label: '입이 예전보다 덜 벌어짐',                 cardId: 'card_10' },
+      { id: 's4a-2', label: '스플린트가 패이거나 착용 후 더 불편해짐', cardId: 'card_11' },
+      { id: 's4a-3', label: '마사지 안 하면 턱·목에 통증이 드러남',    cardId: 'card_12' },
+      { id: 's4a-4', label: '목이나 어깨까지 뻐근함',                  cardId: 'card_07' },
+      { id: 's4a-none', label: '해당 없음', cardId: null, isNone: true }
+    ];
+
+    // 섹션 B는 cardId가 아니라 urgentFlag(사용자에게 그대로 노출되는 텍스트)를 저장
+    const SCREEN4B_OPTIONS = [
+      { id: 's4b-1', label: '입이 갑자기 잘 안 벌어짐',           urgentFlag: '입이 갑자기 잘 안 벌어짐' },
+      { id: 's4b-2', label: '턱이 잠긴 느낌',                     urgentFlag: '턱이 잠긴 느낌' },
+      { id: 's4b-3', label: '통증이 최근 급격히 심해짐',          urgentFlag: '통증이 최근 급격히 심해짐' },
+      { id: 's4b-4', label: '식사가 어려울 정도의 통증',          urgentFlag: '식사가 어려울 정도의 통증' },
+      { id: 's4b-5', label: '얼굴이나 턱 주변 감각 이상',          urgentFlag: '얼굴이나 턱 주변 감각 이상' },
+      { id: 's4b-none', label: '해당 없음', urgentFlag: null, isNone: true }
+    ];
+
+    function handleScreen4AChange(label, input) {
+      handleSectionChange(label, input, 'options-screen-4a', 'cards');
+      console.log('[화면 4 섹션 A] selectedCardIds:', [...userAnswers.selectedCardIds]);
+    }
+    function handleScreen4BChange(label, input) {
+      handleSectionChange(label, input, 'options-screen-4b', 'urgent');
+      console.log('[화면 4 섹션 B] urgentFlags:', [...userAnswers.urgentFlags]);
+    }
+    function renderScreen4Options() {
+      renderOptions('options-screen-4a', SCREEN4A_OPTIONS, handleScreen4AChange);
+      renderOptions('options-screen-4b', SCREEN4B_OPTIONS, handleScreen4BChange);
+    }
+
+    /* ============================================================
+       화면 5 — 시작 시점(질문 1) + 현재 곤란한 점(질문 2)
+       ------------------------------------------------------------
+       단일선택. 점수에 영향 없음 — 결과 문구 참고용.
+       userAnswers.context.startTiming / mainProblem에 저장.
+       두 질문 모두 선택 없이도 다음 버튼 활성화 (요건 그대로).
+       ============================================================ */
+    const SCREEN5_Q1_OPTIONS = [
+      { id: 's5q1-1', label: '교정 중 시작',                value: 'during_ortho' },
+      { id: 's5q1-2', label: '교정 종료 후 시작',            value: 'after_ortho' },
+      { id: 's5q1-3', label: '스플린트 사용 후 시작/악화',    value: 'after_splint' },
+      { id: 's5q1-4', label: '원래 있었는데 최근 심해짐',    value: 'preexisting_worsened' },
+      { id: 's5q1-5', label: '모르겠음',                    value: 'unknown' }
+    ];
+    const SCREEN5_Q2_OPTIONS = [
+      { id: 's5q2-1', label: '씹는 게 불편함',                          value: 'chewing' },
+      { id: 's5q2-2', label: '맞물림이 불편함',                          value: 'occlusion_feel' },
+      { id: 's5q2-3', label: '턱/귀 앞 통증',                            value: 'jaw_pain' },
+      { id: 's5q2-4', label: '어디 과로 가야 할지 모르겠음',              value: 'which_clinic' },
+      { id: 's5q2-5', label: '병원에서 어떻게 설명해야 할지 모르겠음',     value: 'how_to_explain' }
+    ];
+
+    // 단일선택 핸들러: 같은 컨테이너 안에서 한 개만 선택, contextKey에 value 저장
+    function handleSingleSelectChange(label, input, containerId, contextKey) {
+      const container = document.getElementById(containerId);
+      if (input.checked) {
+        // 같은 그룹 다른 옵션 시각적으로 해제
+        container.querySelectorAll('label.option-card').forEach(l => {
+          if (l === label) return;
+          const inp = l.querySelector('input');
+          if (inp.checked) inp.checked = false;
+          l.classList.remove('selected');
+        });
+        label.classList.add('selected');
+        userAnswers.context[contextKey] = label.dataset.value;
+      } else {
+        // 같은 옵션을 다시 누르면 해제 (선택 없는 상태로 되돌림)
+        label.classList.remove('selected');
+        userAnswers.context[contextKey] = null;
+      }
+      console.log('[화면 5] context:', { ...userAnswers.context });
+    }
+
+    function handleScreen5Q1Change(label, input) {
+      handleSingleSelectChange(label, input, 'options-screen-5q1', 'startTiming');
+    }
+    function handleScreen5Q2Change(label, input) {
+      handleSingleSelectChange(label, input, 'options-screen-5q2', 'mainProblem');
+    }
+
+    // 렌더 — createOptionElement는 그대로 쓰되, 단일선택용으로 dataset.value를 추가로 박음
+    function renderSingleSelectOptions(containerId, options, onChangeFn) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      options.forEach(opt => {
+        const el = createOptionElement(opt, onChangeFn);
+        el.dataset.value = opt.value;
+        container.appendChild(el);
+      });
+    }
+    function renderScreen5Options() {
+      renderSingleSelectOptions('options-screen-5q1', SCREEN5_Q1_OPTIONS, handleScreen5Q1Change);
+      renderSingleSelectOptions('options-screen-5q2', SCREEN5_Q2_OPTIONS, handleScreen5Q2Change);
+    }
+
+    /* ============================================================
+       앱 초기화
+       ============================================================ */
+    function initApp() {
+      renderScreen2Options();
+      renderScreen3Options();
+      renderScreen4Options();
+      renderScreen5Options();
+      showScreen(1);
+    }
+    initApp();
+  </script>
+</body>
+</html>
